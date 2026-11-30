@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-site-verification" content="HESccmGz8hg_dftwj8ynqnFY2fNZpJ9VfKGwo3sAfIE">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Quotation Maker — Create &amp; Print Professional Quotations | SP Quotation Maker — SP Siam Ahmed Project</title>
+<meta name="description" content="Create professional quotations in your browser: line items, discount, VAT, validity dates and live printable preview. Free, no sign-up. An SP Siam Ahmed project.">
+<link rel="canonical" href="https://spiamahmed69.github.io/sp-quotation-maker/">
+<meta name="robots" content="index, follow">
+<meta name="author" content="SP Siam Ahmed">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Quotation Maker — Create &amp; Print Professional Quotations | SP Quotation Maker — SP Siam Ahmed Project">
+<meta property="og:description" content="Make clean, printable quotations with live totals, discount, VAT and expiry dates — all in the browser, nothing uploaded. A Nlith Agency project.">
+<meta property="og:url" content="https://spiamahmed69.github.io/sp-quotation-maker/">
+<meta property="og:image" content="https://spiamahmed69.github.io/sp-quotation-maker/favicon.svg">
+<meta property="og:site_name" content="SP Quotation Maker">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Quotation Maker | SP Quotation Maker">
+<meta name="twitter:description" content="Create, preview and print professional quotations in the browser — free, no sign-up, no uploads.">
+<meta name="theme-color" content="#5c1620">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SP Quotation Maker","url":"https://spiamahmed69.github.io/sp-quotation-maker/","description":"Create professional quotations in the browser: line items, discount, VAT, validity dates, live printable preview, JSON export and download.","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"SP Siam Ahmed","jobTitle":"Full Stack Web Developer","worksFor":{"@type":"Organization","name":"Nlith Agency","url":"https://nlith-agency.netlify.app/"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://spiamahmed69.github.io/sp-quotation-maker/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the quotation maker</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4"/><path d="M9 12h6M9 15.5h6M9 8.5h2"/></svg></span><span><b>SP Quotation Maker</b><span>Quotations · Taka · Print &amp; download</span></span></a>
+<nav class="main-nav" aria-label="Main navigation">
+<a href="index.html" aria-current="page">Make quotation</a><a href="features.html">Features</a><a href="how-to.html">How to use</a><a href="faq.html">FAQ</a><a href="developer.html">Developer</a>
+</nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div class="hero-grid"><div>
+<p class="eyebrow">Business · Quotations · A Nlith Agency project</p>
+<h1>Send a quotation your client can say yes to</h1>
+<p class="lead">Fill in your business and client, add line items, and SP Quotation Maker works out the subtotal, discount, VAT and grand total as you type — with a valid-until date, three printable styles, and everything saved on your device.</p>
+</div><div class="hero-card" aria-label="Example quotation">
+<p class="q-no">QT-20261130-001</p>
+<p>Nlith Agency → Example Client</p>
+<p class="q-total">৳19,000.00</p>
+<p>Valid for 30 days · Status: Draft</p>
+<span class="tag">Live preview · Taka by default</span>
+</div></div></div></section>
+
+<div class="wrap">
+<div class="notice" id="notice" role="status" hidden></div>
+
+<section class="panel quote-list-panel" aria-labelledby="saved-h">
+<h2 id="saved-h">Your quotations</h2>
+<p class="sub">Saved in this browser only — nothing is uploaded anywhere. Click a card to open it.</p>
+<div class="toolbar">
+<input class="search-box" id="searchInput" type="search" placeholder="Search by client name or quotation number…" aria-label="Search quotations">
+<button class="btn" id="newQuote" type="button">New quotation</button>
+</div>
+<div class="quote-list" id="quoteList"></div>
+</section>
+
+<div class="app-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
+<div class="app-form">
+<form id="quoteForm" onsubmit="return false">
+<section class="panel" aria-labelledby="form-h">
+<h2 id="form-h">Build your quotation</h2>
+<p class="sub">Everything updates in the preview as you type. Amounts are in Taka (৳) by default — change the currency below; it only changes the symbol shown, no live exchange rates are used.</p>
+
+<div class="form-section">
+<h3><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7a1f2b" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg> Your business</h3>
+<div class="form-row">
+<div class="field"><label for="bizName">Business name</label><input id="bizName" type="text" placeholder="e.g. Nlith Agency" autocomplete="organization"></div>
+<div class="field"><label for="bizPhone">Phone</label><input id="bizPhone" type="tel" placeholder="e.g. 01XXXXXXXXX" autocomplete="tel"></div>
+</div>
+<div class="field"><label for="bizAddress">Address</label><textarea id="bizAddress" rows="2" placeholder="Street, area, city"></textarea></div>
+<div class="field"><label for="bizEmail">Email</label><input id="bizEmail" type="email" placeholder="e.g. hello@yourbusiness.com" autocomplete="email"></div>
+</div>
+
+<div class="form-section">
+<h3><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7a1f2b" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg> Client</h3>
+<div class="form-row">
+<div class="field"><label for="clientName">Client name</label><input id="clientName" type="text" placeholder="e.g. Example Client"></div>
+<div class="field"><label for="clientPhone">Phone</label><input id="clientPhone" type="tel" placeholder="Client phone"></div>
+</div>
+<div class="field"><label for="clientAddress">Address</label><textarea id="clientAddress" rows="2" placeholder="Client address"></textarea></div>
+<div class="field"><label for="clientEmail">Email</label><input id="clientEmail" type="email" placeholder="Client email"></div>
+</div>
+
+<div class="form-section">
+<h3><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7a1f2b" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Quotation details</h3>
+<div class="form-row">
+<div class="field"><label for="qNumber">Quotation number</label><input id="qNumber" type="text"></div>
+<div class="field"><label for="currency">Currency</label><select id="currency"><option value="BDT">BDT — Bangladeshi Taka (৳)</option><option value="USD">USD — US Dollar ($)</option><option value="EUR">EUR — Euro (€)</option><option value="GBP">GBP — British Pound (£)</option><option value="INR">INR — Indian Rupee (₹)</option></select></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="qDate">Quotation date</label><input id="qDate" type="date"></div>
+<div class="field"><label for="qValidUntil">Valid until</label><input id="qValidUntil" type="date"><p class="hint">Defaults to 30 days after the quotation date. Change the date and the valid-until date follows it.</p></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="statusSelect">Status</label><select id="statusSelect"><option>Draft</option><option>Sent</option><option>Accepted</option><option>Rejected</option></select><p class="hint" id="expiredNote" hidden>This quotation's valid-until date has passed, so it is shown as Expired.</p></div>
+<div class="field"><span class="status-pill status-Draft" id="statusPill">Draft</span><p class="hint">The status shown on the quotation. "Expired" is worked out from the valid-until date against today's real date.</p></div>
+</div>
+</div>
+
+<div class="form-section">
+<h3><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7a1f2b" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg> Line items</h3>
+<div class="table-wrap"><table class="items-table">
+<thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th><th></th></tr></thead>
+<tbody id="itemsBody"></tbody>
+</table></div>
+<button class="btn secondary small" id="addItem" type="button">+ Add line item</button>
+</div>
+
+<div class="form-section">
+<h3><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7a1f2b" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg> Discount &amp; tax</h3>
+<div class="form-row">
+<div class="field"><label for="discountType">Discount type</label><select id="discountType"><option value="percent">Percentage (%)</option><option value="amount">Fixed amount</option></select></div>
+<div class="field"><label for="discountValue">Discount value</label><input id="discountValue" type="number" min="0" step="any" value="0"></div>
+</div>
+<div class="field"><label for="taxRate">Tax / VAT rate (%)</label><input id="taxRate" type="number" min="0" step="any" value="0"><p class="hint">Enter the rate that applies to you. This tool does not use any hard-coded "official" tax rate — check the rate that applies to your business.</p></div>
+</div>
+
+<div class="form-section">
+<h3><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7a1f2b" stroke-width="2" aria-hidden="true"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"/></svg> Quotation style</h3>
+<div class="template-pick" role="radiogroup" aria-label="Quotation style">
+<label><input type="radio" name="template" value="classic" checked> Classic</label>
+<label><input type="radio" name="template" value="modern"> Modern</label>
+<label><input type="radio" name="template" value="minimal"> Minimal</label>
+</div>
+<p class="hint">The style changes the look of the live preview and the printed quotation.</p>
+</div>
+
+<div class="form-section">
+<h3><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7a1f2b" stroke-width="2" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4"/><path d="M9 12h6M9 15.5h6"/></svg> Terms &amp; conditions</h3>
+<div class="field"><label for="terms">Terms shown on the quotation</label><textarea id="terms" rows="5"></textarea></div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="totals-h">
+<h2 id="totals-h">Totals</h2>
+<div class="totals">
+<div class="totals-box"><dl>
+<div class="row"><dt>Subtotal</dt><dd id="tSubtotal">৳0.00</dd></div>
+<div class="row"><dt>Discount</dt><dd id="tDiscount">− ৳0.00</dd></div>
+<div class="row"><dt>After discount</dt><dd id="tTaxable">৳0.00</dd></div>
+<div class="row"><dt id="tTaxLabel">Tax / VAT (0%)</dt><dd id="tTax">৳0.00</dd></div>
+</dl></div>
+<div class="totals-box"><dl>
+<div class="row grand"><dt>Grand total</dt><dd id="tGrand">৳0.00</dd></div>
+<div class="row"><dt>Status</dt><dd><span class="status-pill status-Draft" id="statusPill2">Draft</span></dd></div>
+</dl><p class="hint">Totals are rounded to 2 decimal places. Tax is charged on the amount after discount.</p></div>
+</div>
+</section>
+</form>
+</div>
+
+<div>
+<section class="panel" aria-labelledby="preview-h">
+<h2 id="preview-h">Live preview</h2>
+<p class="sub">This is how the quotation will look when printed or downloaded. Use the buttons below to print, save as PDF, or download it.</p>
+<div class="toolbar no-print">
+<button class="btn" id="printBtn" type="button">Print / Save as PDF</button>
+<button class="btn secondary" id="downloadHtml" type="button">Download as HTML</button>
+</div>
+<div class="preview-wrap"><div class="quote-doc tpl-classic" id="quoteDoc"></div></div>
+<div class="toolbar no-print" style="margin-top:14px">
+<button class="btn secondary" id="duplicateQuote" type="button">Duplicate</button>
+<button class="btn secondary" id="exportOne" type="button">Export this (JSON)</button>
+<button class="btn secondary" id="exportAll" type="button">Export all (JSON)</button>
+<label class="btn ghost" for="importFile">Import JSON</label>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<button class="btn danger" id="deleteQuote" type="button">Delete</button>
+</div>
+<p class="hint no-print">Your quotations are stored in this browser's local storage. Export JSON regularly if you want a backup — clearing browser data will remove them.</p>
+</section>
+</div>
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div>
+<p><strong>SP Quotation Maker</strong> — a free quotation tool by SP Siam Ahmed.</p>
+<p>Developed by SP Siam Ahmed — Full Stack Web Developer, CEO Nlith Agency</p>
+<p>Project by Nlith Agency — <a href="https://nlith-agency.netlify.app/">https://nlith-agency.netlify.app/</a></p>
+</div>
+<div>
+<p><a href="index.html">Make quotation</a> · <a href="features.html">Features</a> · <a href="how-to.html">How to use</a> · <a href="faq.html">FAQ</a></p>
+<p><a href="developer.html">Developer</a> · <a href="https://github.com/spiamahmed69/sp-quotation-maker">GitHub repository</a></p>
+</div>
+</div></footer>
+<script src="js/modules/quote.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
