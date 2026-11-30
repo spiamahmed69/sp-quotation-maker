@@ -1,0 +1,31 @@
+/* SP Quotation Maker — responsive */
+@media (max-width: 900px){
+  .hero-grid{grid-template-columns:1fr}
+  .app-grid{grid-template-columns:1fr !important}
+  h1{font-size:1.75rem}
+}
+@media (max-width: 600px){
+  body{font-size:15px}
+  .header-inner{padding:10px 14px}
+  .main-nav a{padding:6px 9px;font-size:.9rem}
+  .wrap{padding:0 14px}
+  .hero{padding:28px 0 24px}
+  .panel{padding:15px}
+  .form-row{grid-template-columns:1fr}
+  .totals{grid-template-columns:1fr}
+  .quote-doc{padding:20px 16px}
+  .quote-doc .doc-cols{grid-template-columns:1fr}
+  .quote-doc .doc-title{text-align:left}
+  .quote-doc .doc-title .big{font-size:1.5rem}
+  .quote-doc .doc-totals{width:100%}
+  .toolbar .btn{flex:1 1 auto;justify-content:center}
+  .search-box{max-width:none}
+  .preview-wrap{padding:10px}
+}
+@media print{
+  body{background:#fff}
+  .site-header,.hero,.site-footer,.toolbar,.app-form,.quote-list-panel,.no-print{display:none !important}
+  main{padding:0}
+  .preview-wrap{border:0;padding:0;background:#fff}
+  .quote-doc{box-shadow:none;max-width:100%;padding:0}
+}
